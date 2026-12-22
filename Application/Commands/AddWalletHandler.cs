@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Application.Commands
 {
-    public class AddWalletHandler      // : ICommandHandler<AddWalletCommand, bool>  //دو پارامتر دراصل جنریک هستن پس میتونن هرچی باشن
+    public class AddWalletHandler     
     {
         private readonly IGenericRepository<Wallet> _iGenericRepository;
 
@@ -22,7 +22,7 @@ namespace Application.Commands
         public async Task<bool> HandleAsync(AddWalletCommand command)
         {
             var newWallet = new Wallet {
-                Id = Guid.NewGuid(),//.ToString()
+                Id = Guid.NewGuid(),
                 UserId = command.UserId,
                 Balance = command.InitialBalance
             };
