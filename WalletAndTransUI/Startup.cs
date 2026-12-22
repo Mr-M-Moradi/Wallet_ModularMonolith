@@ -24,15 +24,10 @@ namespace WalletAndTransUI
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services){
-            services.AddControllersWithViews();// ادد Controllers و Views 
-            //1. صدازدن و اینجکشن DbContext و وابستگیهای لایه زیرساخت در UI
-            services.AddInfrastructure(Configuration);  // ← EF Core اینجا داخل Infrastructure هست و نباید بصورت مستقیم در UI یوز بشه
-
+            services.AddControllersWithViews();
+            services.AddInfrastructure(Configuration);
             
             services.AddScoped<AddWalletHandler>();
-
-            //var builder = WebApplication.CreateBuilder(args); //for api?
-            //var app = builder.Build(); //for api?
 
         }
 
