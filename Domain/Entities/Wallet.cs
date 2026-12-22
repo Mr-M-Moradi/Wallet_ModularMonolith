@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities{
     [Table("Wallet")]
-    public class Wallet
+    public class Wallet : IEntityId
     {
         [Key]
-        public string Id { get; set; }
+        public Guid Id { get; set; }
         public string UserId { get; set; }
         public decimal Balance { get; set; }
         public string Currency { get; set; } = "IRR"; //میشه واحد پول

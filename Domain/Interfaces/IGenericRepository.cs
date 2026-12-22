@@ -7,16 +7,17 @@ using System.Threading.Tasks;
 
 namespace Domain.Interfaces
 {
-    public interface IWalletRepository
+    public interface IGenericRepository<T>
+     where T : class, IEntityId     // :این به این معنیه که T میتونه از هر کلاسی باشه
     {
+       //without generic T بعلاوه این بخش هم بخاطر جنریک اضافه شد  <T> where T : class  هدف اینکه این اینترفیس یکبارساخته بشه
+        //public Wallet Create(Wallet newWallet);
 
-        public Wallet Create(Wallet newWallet);
-        //?      Task CreateAsync(Wallet newWallet);
+        Task<T?> GetByIdAsync(Guid Id);
+        Task<bool> AddAsync(T YourEntity);
+        Task<T> UpdateAsync(T YourEntity);
+        Task RemoveAsync(T YourEntity);
 
-
-        // دریافت کیف پول
-        //public Task<Wallet?> GetWalletByIdAsync(Guid id);
-        //public Task<Wallet?> GetWalletByUserAsync(string userId);
     }
 }
 

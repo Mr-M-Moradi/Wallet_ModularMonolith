@@ -1,5 +1,4 @@
-﻿using Application;
-using Domain.Interfaces;
+﻿using Application.Commands;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
@@ -8,26 +7,29 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 //using MediatR;
+//به روش مدیتاتر خودمدیتاتر تزریق و ارسال رو انجام میده
 
 namespace WalletAndTransUI.Controllers
 {
     public class HomeController : Controller
     {
+        //اینترفیسها در هرلایه نقش دریچه ای به اون لایه را میتونن بازی کنن و همینطور دریچه ای برای تستر...اینترفیس ریپازتوری لایه ی دامین اصلا اینجا یوز و ایجاد نمیشود بلکه در اپلیکیشن باید ایجاد شود 
         //private readonly IMediator _mediator;
-        private readonly IWalletRepository _walletRepository;//ساخت اولین نمونه از اینترفیس برای فرستادنش به کانستراک لایه اپلیکشن، به روش مدیتاتر خودمدیتاتراینو انجام میده
+        //private readonly ICommandHandler<AddWalletCommand, bool> _iCommandHandler; //ساخت نمونه اولیه از رابط/اینترفیس لایه اپلیکیشن که جنریک هم هست و پارامتراولش تایپ کامند و دومی ریترن تایپ هتسش 
+        private readonly AddWalletHandler _addWalletHandler;
 
-        public HomeController(IWalletRepository walletRepository)
+        public HomeController(AddWalletHandler addWalletHandler)     //ICommandHandler<AddWalletCommand, bool> iCommandHandler
         {
-            _walletRepository = walletRepository;
+            _addWalletHandler = addWalletHandler;
         }
 
-        //localhost:25067/Home/Creat?UserId=001&initialBalance=11
+        //localhost:25067/Home/AddWallet?UserId=001&InitialBalance=11
         [HttpGet]
-        public string Creat(string UserId, decimal initialBalance)
-        {//اینجا از اپلیکیشن شی ساختم و چون استفادم از اپلیکشن به همین مرحله ختم میشه نیازی نیست به روش دپندنسی باشه
-            var createWallet = new CreateWallet(_walletRepository); 
-            string result = createWallet.Create(UserId, initialBalance).ToString();
-            return result;
+        public async Task<IActionResult> AddWallet(string UserId, decimal InitialBalance)
+        {
+           var command = new AddWalletCommand(UserId, InitialBalance); //ساخت شی از کامندولت با ورودیهای ریکوئست برای پاس دادنش به اینترفیس کامندهندلر که در AddWalletHandler پیاده سازی شده است
+            var result = await _addWalletHandler.HandleAsync(command);
+            return Ok(result.ToString());
         }
 
 

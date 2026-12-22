@@ -1,11 +1,7 @@
-﻿using Application;
-using Domain.Entities;
-using Domain.Interfaces;
+﻿using Application.Commands;
 using Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.SqlServer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -29,14 +25,11 @@ namespace WalletAndTransUI
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services){
             services.AddControllersWithViews();// ادد Controllers و Views 
-
+            //1. صدازدن و اینجکشن DbContext و وابستگیهای لایه زیرساخت در UI
+            services.AddInfrastructure(Configuration);  // ← EF Core اینجا داخل Infrastructure هست و نباید بصورت مستقیم در UI یوز بشه
 
             
-            //1. اددContext برای لایه زیرساخت
-            services.AddDbContext<WalletDbContext>(options =>
-                options.UseSqlServer(Configuration.GetConnectionString("Default"))); //ست کردن کانکشن استرینگ در ادامش بصورت لامبدا
-            //2. اضافه کردن اینترفیس و پیادهسازی Dependency 
-            services.AddScoped<IWalletRepository, WalletRepository>();
+            services.AddScoped<AddWalletHandler>();
 
             //var builder = WebApplication.CreateBuilder(args); //for api?
             //var app = builder.Build(); //for api?

@@ -20,7 +20,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities{
     [Table("Transaction")]
-    public class Transaction
+    public class Transaction : IEntityId
     {
         [Key]
         public Guid Id { get; set; }

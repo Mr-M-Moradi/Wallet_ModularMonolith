@@ -7,7 +7,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UI", "UI", "{338CDD60-0A62-
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WalletAndTransUI", "WalletAndTransUI\WalletAndTransUI.csproj", "{3939F755-1BEE-4B6C-812A-0FAE08C337AC}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Applicaton", "Applicaton\Applicaton.csproj", "{65EC18FF-723D-4BEB-93A2-385247A0FD65}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "Application\Application.csproj", "{65EC18FF-723D-4BEB-93A2-385247A0FD65}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Domain", "Domain\Domain.csproj", "{3B13F70E-F3A7-4B20-99F3-221DA514C9D9}"
 EndProject

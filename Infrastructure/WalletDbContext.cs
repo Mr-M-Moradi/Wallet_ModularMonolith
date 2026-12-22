@@ -17,13 +17,13 @@ namespace Infrastructure
             //_context = Context;
         }
 
-        public DbSet<Wallet> Wallets { get; set; }
+        public DbSet<Wallet> Wallets { get; set; }  
 
 
         ////گرفتن کانکشن استرینگ
         //public AppDbContext(DbContextOptionsBuilder optionsBuilder) : base(options) { optionsBuilder.UseSqlServer(GetConnectionString()); }
-	
-	// این برای زمانیه پروژه ما mvc نیست و مادلش باید بیلد و کانفیگ بشه 
+
+        // این برای زمانیه پروژه ما mvc نیست و مادلش باید بیلد و کانفیگ بشه 
         //protected override void OnModelCreating(ModelBuilder modelBuilder)
         //{
         //    modelBuilder.Entity<Wallet>(entity =>{
